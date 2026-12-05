@@ -1315,3 +1315,134 @@ button { color: inherit; }
 .game-fishing-raid{display:grid;gap:10px;padding:14px;border:1px solid var(--border,#333);border-radius:12px;margin:12px 0}
 .game-fishing-raid button{width:max-content;max-width:100%}
 .game-fishing-raid-timer{font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+
+
+/* SACRIFICIO — tema cinza azulado e tons claros por casa */
+:root {
+  --bg: #10151D;
+  --surface: #19212C;
+  --surface-raised: #222D3A;
+  --surface-hover: #2A3747;
+  --border: #536174;
+  --border-soft: #344253;
+  --text: #F1F4F8;
+  --muted: #AAB7C8;
+  --dim: #8391A3;
+  --white: #F4F7FB;
+  --panel: #19212C;
+}
+.sidebar { background: #151D28; }
+.nav-link { color: #C1CAD6; }
+.nav-link.active { border-color: #607187; background: #263445; }
+.nav-link:hover { background: #263445; }
+.welcome-panel { border-color: #45566B; background: linear-gradient(110deg, #202C3A, #151D28); }
+.members-table th { background: #222D3A; }
+.members-table tr:hover td { background: #202C39; }
+.notice-dialog { border-color: #607187; background: #19212C; }
+.login-form input, .form-field input, .form-field select,
+.member-fame-form input, .language-control { background: #141D28; }
+.admin-form-note, .global-fame-current, .admin-member-card,
+.create-account-details, .members-detail-panel { background-color: #19212C; }
+.game-tab { background: #1B2633; }
+.game-tab.is-active { border-color: #9EADBF; background: #303F51; }
+.game-seed-button, .game-action-button, .game-inventory-row { background: #222D3A; }
+.game-harvest-rules, .game-tag-storage-note { background: #1A2532; }
+
+/* Cada casa recebe um branco suave derivado da própria cor. */
+.members-house-card[data-group="conquista"] {
+  --house-tint: #DCE3F5;
+  --house-ink: #18264B;
+  background: var(--house-tint);
+  color: var(--house-ink);
+}
+.members-house-card[data-group="guerra"] {
+  --house-tint: #DDE2E5;
+  --house-ink: #20282D;
+  background: var(--house-tint);
+  color: var(--house-ink);
+}
+.members-house-card[data-group="fome"] {
+  --house-tint: #F3F5D5;
+  --house-ink: #383A1C;
+  background: var(--house-tint);
+  color: var(--house-ink);
+}
+.members-house-card[data-group="morte"] {
+  --house-tint: #F2DCDC;
+  --house-ink: #4A2222;
+  background: var(--house-tint);
+  color: var(--house-ink);
+}
+.members-house-card[data-group="rotativos"] {
+  --house-tint: #E5E7EB;
+  --house-ink: #252B35;
+  background: var(--house-tint);
+  color: var(--house-ink);
+}
+.members-house-card:not(.is-full) .members-house-eyebrow,
+.members-house-card:not(.is-full) .members-house-occupancy,
+.members-house-card:not(.is-full) .members-house-arrow {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+}
+.members-house-card:not(.is-full) .members-house-name,
+.members-house-card:not(.is-full) .members-house-detail,
+.members-house-card:not(.is-full) .members-house-fame {
+  color: var(--house-ink, #252B35);
+}
+
+/* O painel de integrantes acompanha a tonalidade da casa selecionada. */
+.members-detail-panel[data-group="conquista"] { background: #DCE3F5; color: #18264B; }
+.members-detail-panel[data-group="guerra"] { background: #DDE2E5; color: #20282D; }
+.members-detail-panel[data-group="fome"] { background: #F3F5D5; color: #383A1C; }
+.members-detail-panel[data-group="morte"] { background: #F2DCDC; color: #4A2222; }
+.members-detail-panel[data-group="rotativos"] { background: #E5E7EB; color: #252B35; }
+
+.members-detail-panel .members-detail-heading h3,
+.members-detail-panel .members-detail-caption,
+.members-detail-panel .members-detail-heading .eyebrow {
+  color: inherit;
+}
+.members-detail-panel .members-slot-row,
+.members-detail-panel .member-profile-panel {
+  background: color-mix(in srgb, var(--house-tint, #E5E7EB) 58%, white);
+  border-color: color-mix(in srgb, var(--house-ink, #252B35) 16%, white);
+  color: #202833;
+}
+.members-detail-panel .members-slot-row.is-manager {
+  background: color-mix(in srgb, var(--house-tint, #E5E7EB) 42%, white);
+}
+.members-detail-panel .members-slot-row.is-selectable:hover,
+.members-detail-panel .members-slot-row.is-selectable.is-selected {
+  background: color-mix(in srgb, var(--house-tint, #E5E7EB) 28%, white);
+}
+.members-detail-panel .member-profile-field,
+.members-detail-panel .member-profile-future {
+  background: color-mix(in srgb, var(--house-tint, #E5E7EB) 35%, white);
+  border-color: color-mix(in srgb, var(--house-ink, #252B35) 13%, white);
+}
+.members-detail-panel .member-profile-heading .eyebrow,
+.members-detail-panel .member-profile-identity span,
+.members-detail-panel .member-profile-field span,
+.members-detail-panel .member-profile-future h5,
+.members-detail-panel .member-profile-future p,
+.members-detail-panel .member-profile-empty p {
+  color: #626D7B;
+}
+.members-detail-panel .members-slot-number,
+.members-detail-panel .members-slot-identity strong,
+.members-detail-panel .members-slot-fame-value,
+.members-detail-panel .member-profile-panel,
+.members-detail-panel .member-profile-identity strong {
+  color: #202833;
+}
+.members-detail-panel .members-slot-identity span,
+.members-detail-panel .members-slot-fame-label {
+  color: #687383;
+}
+.members-detail-panel .members-slot-status.available {
+  background: #F8FAFC;
+}
+.members-detail-panel .members-slot-photo-wrap,
+.members-detail-panel .member-profile-photo-wrap {
+  background: color-mix(in srgb, var(--house-tint, #E5E7EB) 48%, white);
+}

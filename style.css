@@ -1446,3 +1446,10 @@ button { color: inherit; }
 .members-detail-panel .member-profile-photo-wrap {
   background: color-mix(in srgb, var(--house-tint, #E5E7EB) 48%, white);
 }
+
+/* Mantém o tom da casa também nos elementos internos do painel aberto. */
+.members-detail-panel[data-group="conquista"] { --house-tint: #DCE3F5; --house-ink: #18264B; }
+.members-detail-panel[data-group="guerra"] { --house-tint: #DDE2E5; --house-ink: #20282D; }
+.members-detail-panel[data-group="fome"] { --house-tint: #F3F5D5; --house-ink: #383A1C; }
+.members-detail-panel[data-group="morte"] { --house-tint: #F2DCDC; --house-ink: #4A2222; }
+.members-detail-panel[data-group="rotativos"] { --house-tint: #E5E7EB; --house-ink: #252B35; }

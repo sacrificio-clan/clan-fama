@@ -26,6 +26,7 @@
     });
   }
   function renderPlots(){
+    const pendingSelections=Array.from(plots.children).map(card=>card.querySelector("select")?.value||"");
     plots.replaceChildren();
     state.plots.forEach((plot,index)=>{
       const card=document.createElement("article");card.className="plot-card";
@@ -52,8 +53,17 @@
         const select=document.createElement("select");select.className="plot-action";select.setAttribute("aria-label","Escolher cultura para o terreno "+(index+1));
         const first=document.createElement("option");first.value="";first.textContent="Selecionar cultura";select.append(first);
         crops.forEach(crop=>{const option=document.createElement("option");option.value=crop.id;option.textContent=crop.name+" · "+crop.seconds+"s · "+(crop.cost?crop.cost+" G":"Grátis");option.disabled=state.gold<crop.cost;select.append(option);});
-        const plant=document.createElement("button");plant.className="plot-action";plant.type="button";plant.textContent="Plantar";plant.disabled=true;
-        select.addEventListener("change",()=>{plant.dataset.crop=select.value;plant.disabled=!select.value;});
+        const pendingCrop=pendingSelections[index]||"";
+        if(pendingCrop)select.value=pendingCrop;
+        const plant=document.createElement("button");plant.className="plot-action";plant.type="button";plant.textContent="Plantar";
+        plant.dataset.crop=pendingCrop;
+        const selectedCrop=crops.find(item=>item.id===pendingCrop);
+        plant.disabled=!selectedCrop||state.gold<selectedCrop.cost;
+        select.addEventListener("change",()=>{
+          const chosen=crops.find(item=>item.id===select.value);
+          plant.dataset.crop=select.value;
+          plant.disabled=!chosen||state.gold<chosen.cost;
+        });
         plant.addEventListener("click",()=>plantCrop(index,plant.dataset.crop));
         card.append(name,meta,select,plant);
       }

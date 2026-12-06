@@ -75,6 +75,23 @@
     if(!confirm("Reiniciar o teste? Gold, plantações e colheitas serão apagados."))return;
     state.gold=0;state.plots=[null,null,null];state.harvests=0;renderPlots();
   });
+  function updatePlotTimers(){
+    state.plots.forEach((plot,index)=>{
+      if(!plot)return;
+      const card=plots.children[index];
+      if(!card)return;
+      const ready=Date.now()>=plot.endsAt;
+      const status=card.querySelector(".plot-state");
+      const timer=card.querySelector(".plot-timer");
+      const action=card.querySelector("button.plot-action");
+      if(status)status.textContent=ready?"PRONTO":"CRESCENDO";
+      if(timer)timer.textContent=ready?"COLHEITA DISPONÍVEL":fmt(plot.endsAt-Date.now());
+      if(action){
+        action.textContent=ready?"Colher +"+plot.reward+" G":"Aguardando...";
+        action.disabled=!ready;
+      }
+    });
+  }
   renderSeeds();renderPlots();
-  window.setInterval(()=>{if(state.plots.some(Boolean))renderPlots();},1000);
+  window.setInterval(updatePlotTimers,1000);
 })();

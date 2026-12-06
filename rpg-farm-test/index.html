@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>SACRIFICIO RPG · Fazenda</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./farm.js" defer></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#fazenda"><span class="brand-icon">S</span><span><b>SACRIFICIO</b><small>RPG · PROTÓTIPO</small></span></a>
+      <div class="top-meta"><span class="online-dot"></span> MODO LOCAL <span class="gold-pill"><span class="coin">G</span><b id="gold">0</b> GOLD</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">ÁREA DE CULTIVO · 001</span>
+          <h1>Fazenda</h1>
+          <p>Plante, aguarde o crescimento e colha seus recursos.</p>
+          <div class="hero-stats"><span>TERRENOS <b id="plot-count">0 / 3</b></span><span>COLHEITAS <b id="harvest-count">0</b></span></div>
+        </div>
+        <div class="pixel-landscape" aria-label="Ilustração pixel art de uma pequena fazenda">
+          <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="barn"><i></i><b></b></div><div class="fence fence-one"></div><div class="fence fence-two"></div>
+          <div class="crop-patch"><span>✦</span><span>♣</span><span>✦</span></div>
+        </div>
+      </section>
+
+      <section class="farm-layout" id="fazenda">
+        <div class="plots-section">
+          <div class="section-heading"><div><span class="eyebrow">SEU TERRENO</span><h2>Áreas de plantio</h2></div><span class="capacity" id="capacity">3 SLOTS</span></div>
+          <div class="plots" id="plots"></div>
+        </div>
+        <aside class="side-panel">
+          <div class="panel-heading"><span class="panel-icon">✿</span><div><span class="eyebrow">CULTURAS INICIAIS</span><h2>Sementes</h2></div></div>
+          <div class="seed-list" id="seed-list"></div>
+          <div class="test-settings">
+            <div class="setting-title"><span>CONFIGURAÇÃO DE TESTE</span><span class="test-tag">LOCAL</span></div>
+            <label class="switch-row"><span><b>Tempo acelerado</b><small>1 minuto por plantio</small></span><input id="fast-mode" type="checkbox" checked><i></i></label>
+            <button class="reset-button" id="reset" type="button">↻ Reiniciar teste</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-note">
+        <span class="note-mark">i</span>
+        <p><b>Protótipo temporário.</b> O progresso existe apenas nesta sessão e será perdido ao atualizar ou fechar a página.</p>
+      </section>
+    </main>
+    <footer><span>SACRIFICIO RPG</span><span>FAZENDA · BUILD DE TESTE</span></footer>
+  </div>
+</body>
+</html>

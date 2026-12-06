@@ -1,16 +1,16 @@
 (() => {
   "use strict";
   const crops = [
-    {id:"wheat",name:"Trigo",hours:6,cost:0,reward:1,icon:"🌾",color:"#d9bd6b",description:"Cultura simples e resistente."},
-    {id:"carrot",name:"Cenoura",hours:12,cost:1,reward:3,icon:"🥕",color:"#e89b59",description:"Crescimento moderado."},
-    {id:"pumpkin",name:"Abóbora",hours:18,cost:4,reward:10,icon:"🎃",color:"#e49a4e",description:"Demora mais, recompensa melhor."},
-    {id:"flower",name:"Flor",hours:24,cost:10,reward:20,icon:"🌻",color:"#e7cf79",description:"A cultura mais valiosa da fazenda."}
+    {id:"wheat",name:"Trigo",seconds:6,cost:0,reward:1,icon:"🌾",color:"#d9bd6b",description:"Cultura simples e resistente."},
+    {id:"carrot",name:"Cenoura",seconds:12,cost:1,reward:3,icon:"🥕",color:"#e89b59",description:"Crescimento moderado."},
+    {id:"pumpkin",name:"Abóbora",seconds:18,cost:4,reward:10,icon:"🎃",color:"#e49a4e",description:"Demora mais, recompensa melhor."},
+    {id:"flower",name:"Flor",seconds:24,cost:10,reward:20,icon:"🌻",color:"#e7cf79",description:"A cultura mais valiosa da fazenda."}
   ];
-  const state={gold:0,plots:[null,null,null],harvests:0,fast:true};
+  const state={gold:0,plots:[null,null,null],harvests:0};
   const $=id=>document.getElementById(id);
-  const gold=$("gold"),plots=$("plots"),seedList=$("seed-list"),fastMode=$("fast-mode");
+  const gold=$("gold"),plots=$("plots"),seedList=$("seed-list");
   const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,"0")).join(":");};
-  const duration=crop=>state.fast?60000:crop.hours*3600000;
+  const duration=crop=>crop.seconds*1000;
   function updateHeader(){gold.textContent=state.gold; $("plot-count").textContent=state.plots.filter(Boolean).length+" / 3";$("harvest-count").textContent=state.harvests;}
   function renderSeeds(){
     seedList.replaceChildren();
@@ -21,7 +21,7 @@
       const cost=document.createElement("span");cost.className="seed-cost";cost.textContent=crop.cost===0?"GRÁTIS":crop.cost+" G";
       head.append(name,cost);
       const desc=document.createElement("p");desc.textContent=crop.description;
-      const reward=document.createElement("p");reward.className="seed-reward";reward.textContent=crop.hours+"h · Colheita +"+crop.reward+" G";
+      const reward=document.createElement("p");reward.className="seed-reward";reward.textContent=crop.seconds+"s · Colheita +"+crop.reward+" G";
       card.append(head,desc,reward);seedList.append(card);
     });
   }
@@ -51,7 +51,7 @@
         const meta=document.createElement("p");meta.className="plot-meta";meta.textContent="Escolha uma semente ao lado.";
         const select=document.createElement("select");select.className="plot-action";select.setAttribute("aria-label","Escolher cultura para o terreno "+(index+1));
         const first=document.createElement("option");first.value="";first.textContent="Selecionar cultura";select.append(first);
-        crops.forEach(crop=>{const option=document.createElement("option");option.value=crop.id;option.textContent=crop.name+" · "+crop.hours+"h · "+(crop.cost?crop.cost+" G":"Grátis");option.disabled=state.gold<crop.cost;select.append(option);});
+        crops.forEach(crop=>{const option=document.createElement("option");option.value=crop.id;option.textContent=crop.name+" · "+crop.seconds+"s · "+(crop.cost?crop.cost+" G":"Grátis");option.disabled=state.gold<crop.cost;select.append(option);});
         const plant=document.createElement("button");plant.className="plot-action";plant.type="button";plant.textContent="Plantar";plant.disabled=true;
         select.addEventListener("change",()=>{plant.dataset.crop=select.value;plant.disabled=!select.value;});
         plant.addEventListener("click",()=>plantCrop(index,plant.dataset.crop));
@@ -74,12 +74,6 @@
   $("reset").addEventListener("click",()=>{
     if(!confirm("Reiniciar o teste? Gold, plantações e colheitas serão apagados."))return;
     state.gold=0;state.plots=[null,null,null];state.harvests=0;renderPlots();
-  });
-  fastMode.addEventListener("change",()=>{
-    const next=fastMode.checked;if(next===state.fast)return;
-    const now=Date.now();
-    state.plots.forEach(plot=>{if(!plot)return;const remaining=Math.max(0,plot.endsAt-now);const oldDuration=state.fast?60000:plot.hours*3600000;const nextDuration=next?60000:plot.hours*3600000;const progress=1-remaining/oldDuration;plot.endsAt=now+Math.max(0,nextDuration*(1-progress));});
-    state.fast=next;renderPlots();
   });
   renderSeeds();renderPlots();
   window.setInterval(()=>{if(state.plots.some(Boolean))renderPlots();},1000);

@@ -1453,3 +1453,20 @@ button { color: inherit; }
 .members-detail-panel[data-group="fome"] { --house-tint: #F3F5D5; --house-ink: #383A1C; }
 .members-detail-panel[data-group="morte"] { --house-tint: #F2DCDC; --house-ink: #4A2222; }
 .members-detail-panel[data-group="rotativos"] { --house-tint: #E5E7EB; --house-ink: #252B35; }
+
+
+/* Cantos um pouco mais retos: visual mais limpo e menos arredondado. */
+:root { --radius: 8px; }
+.stat-card, .info-card, .welcome-panel, .section-intro,
+.members-house-card, .members-detail-panel, .members-slot-row,
+.member-profile-panel, .member-profile-field, .member-profile-future,
+.admin-card, .settings-card, .request-card, .locked-panel,
+.game-panel, .game-plots, .game-harvest-rules, .game-inventory-panel,
+.game-tag-storage-note, .game-catalog-list, .notice-dialog {
+  border-radius: 8px !important;
+}
+button, input, select, textarea, .nav-link, .game-tab,
+.primary-button, .text-button, .members-back-button,
+.login-button, .top-login {
+  border-radius: 6px;
+}
